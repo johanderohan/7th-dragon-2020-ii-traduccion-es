@@ -12,7 +12,7 @@ Se distribuye únicamente un **parche xdelta**. Necesitas tu propia copia del ju
 
 ## Estado
 
-**v1.0 — en revisión.** Todo el texto extraído está traducido y revisado, pero no se ha
+**v1.1 — en revisión.** Todo el texto extraído está traducido y revisado, pero no se ha
 completado una partida de principio a fin ni existe revisión humana independiente.
 La traducción y su revisión están asistidas por IA.
 
@@ -33,7 +33,7 @@ La traducción y su revisión están asistidas por IA.
 ## Cómo aplicar el parche
 
 1. Usa la ISO japonesa **NPJH-50716** que coincida con las huellas de abajo.
-2. Aplica `7th.Dragon.2020-II.ES.v1.0.xdelta` con Delta Patcher, xdeltaUI o xdelta3.
+2. Aplica `7th.Dragon.2020-II.ES.v1.1.xdelta` con Delta Patcher, xdeltaUI o xdelta3.
 3. Comprueba el tamaño y MD5 del resultado. El parche se aplica sobre el original japonés,
    no sobre otro parche.
 4. Abre la ISO resultante en PPSSPP o en tu equipo compatible. Solo se ha probado en PPSSPP;
@@ -43,15 +43,15 @@ La traducción y su revisión están asistidas por IA.
 
 ```sh
 xdelta3 -d -s "7th Dragon 2020-II (Japan).iso" \
-  7th.Dragon.2020-II.ES.v1.0.xdelta "7th Dragon 2020-II (Castellano).iso"
+  7th.Dragon.2020-II.ES.v1.1.xdelta "7th Dragon 2020-II (Castellano).iso"
 ```
 
 | Archivo | Tamaño en bytes | MD5 |
 |---|---:|---|
 | ISO japonesa original | 1.324.154.880 | `f8b2c5c53191e5c6891371c3ed0a129f` |
-| ISO resultante v1.0 | 1.324.154.880 | `9c5b66d55df070aa9cbcc3a5952c677c` |
+| ISO resultante v1.1 | 1.324.154.880 | `22fe624685aa6d6fe9980af912459893` |
 
-SHA-256 de la ISO resultante: `dd99b9ff2a1632c91ff82b92aa5d9e0e576b787e6214016ef3c8ccd6c97f9670`.
+SHA-256 de la ISO resultante: `4d2446e38457deb64079a340199a6abd7a8308d66f3bd4a132776bc7b8433e78`.
 
 ## Comprobaciones
 
@@ -59,7 +59,7 @@ La construcción parte siempre del original y una auditoría lee de nuevo la ISO
 comprueba cada cadena traducida y cada archivo de texturas contra lo esperado, que el código de
 los guiones es idéntico fuera de las cadenas traducidas, que ningún archivo del juego se mueve
 ni se solapa con otro, que todo lo que no se ha traducido queda idéntico y en su sitio, y que
-no queda texto japonés. El ejecutable original no se ha modificado.
+no queda texto japonés. La versión 1.1 modifica la configuración del teclado en el ejecutable.
 
 Se ha jugado en el emulador, en tres candidatas sucesivas:
 
@@ -93,10 +93,9 @@ Las comprobaciones en emulador utilizan PPSSPP 1.20.4, compilación sin ventana,
 - No hay partida completa ni pruebas en hardware real. Solo se ha jugado el principio del
   juego: tiendas, encargos, mejoras (CUSTOM), ataques EXHAUST, la huida y todo lo posterior a la
   entrada en la primera mazmorra no se han recorrido en pantalla.
-- **Nombres de los personajes:** se escriben con el teclado del sistema. En las pruebas solo se
-  han introducido en kana (se ven bien); no se ha comprobado si el juego admite letras latinas.
+- **Nombres de hasta ocho caracteres.** En el teclado de PPSSPP pulsa **R** para pasar del japonés a las letras latinas de ancho completo y **SELECT** para alternar mayúsculas y minúsculas. Pulsa **START** para aceptar. También puedes seguir usando kana.
 - La fuente es de paso fijo, con letras de 6 píxeles de ancho: es la única forma de que el
-  castellano quepa sin modificar el ejecutable. **Tras un nombre de longitud impar insertado
+  castellano quepa en las ventanas originales. **Tras un nombre de longitud impar insertado
   por el juego** (un enemigo, un objeto) se ve un espacio doble («¡Hierba azul  cae!»), y las
   cifras que inserta el juego salen algo separadas.
 - Los nombres de objetos, habilidades y enemigos están limitados por el ancho de sus casillas
@@ -118,6 +117,10 @@ captura o partida guardada propia en una incidencia de GitHub o en la ficha del 
 
 ## Cambios
 
+### v1.1
+
+La versión 1.1 permite escribir nombres con letras latinas. Para continuar una partida anterior, carga el guardado de la tarjeta de memoria desde **LOAD GAME**. Evita los estados rápidos de la versión anterior, que conservan el código antiguo.
+
 ### v1.0 — 16 de noviembre de 2026
 
 - Primera versión al castellano desde el japonés de PSP.
@@ -137,4 +140,4 @@ Proyecto de aficionados, sin afiliación con los titulares de 7th Dragon ni del 
 El juego, sus personajes, gráficos, música y marcas pertenecen a sus respectivos titulares.
 Este repositorio no contiene la ISO ni herramientas que incluyan el texto del juego.
 
-SHA-256 del parche v1.0: `b1eeeef01ea5b08070837a566826edc7fe9e631fc079c1d514cb3efea2d604e6`.
+SHA-256 del parche v1.1: `7ccb259ddcb016c25ca9049e9dd51b0bf9132a3a077802ae7dd8d5ecc5ac6b76`.
